@@ -32,6 +32,7 @@ const sidebar: ({ id: string; label: string } | { group: string })[] = [
   { id: "statutes", label: "List statutes" },
   { id: "get-statute", label: "Get a statute" },
   { id: "embeddings", label: "Embeddings" },
+  { id: "mcp", label: "AI assistants (MCP)" },
 ];
 
 function Section({
@@ -1863,6 +1864,74 @@ export default function DocsPage() {
             . Token usage is metered for transparency; the flat per-call price
             covers it.
           </TierNote>
+        </Section>
+
+        {/* Hosted MCP connector */}
+        <Section id="mcp">
+          <h2 className="text-2xl font-semibold text-heading">
+            AI assistants — the hosted MCP connector
+          </h2>
+          <p className="mt-4 leading-relaxed text-muted">
+            MCP (Model Context Protocol) is the standard way AI assistants call
+            external tools. Dockase runs a{" "}
+            <span className="text-heading">hosted MCP server</span> so Claude,
+            Kimi, ChatGPT, Cursor and Gemini can research Nigerian law, search
+            judgments, verify citations and screen companies —{" "}
+            <span className="text-heading">without you installing or coding anything</span>.
+            You give the assistant one URL and your API key; it does the rest.
+          </p>
+
+          <div className="mt-6 rounded-2xl border border-border bg-fill-subtle p-5 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-medium text-heading">Server endpoint</span>
+              <code className="font-mono text-[13px] text-accent-hover">
+                https://mcp.dockase.com/mcp
+              </code>
+            </div>
+            <p className="mt-2 text-xs text-muted">
+              Streamable HTTP, JSON responses, stateless (restart-safe). Authenticate
+              with your <code className="font-mono">dk_...</code> key as a Bearer token.
+            </p>
+          </div>
+
+          <Sub>One config, every assistant</Sub>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Paste this into your assistant&apos;s MCP settings — Claude Desktop&apos;s{" "}
+            <code className="font-mono text-[13px]">claude_desktop_config.json</code>,
+            Cursor&apos;s <code className="font-mono text-[13px]">.cursor/mcp.json</code>,
+            Kimi&apos;s MCP settings, or Gemini CLI. On claude.ai you can instead use
+            Settings → Connectors → Add custom connector with the same URL and key.
+          </p>
+          <div className="mt-4">
+            <CodeBlock
+              lang="json"
+              title="MCP server config"
+              code={`{
+  "mcpServers": {
+    "dockase-legal": {
+      "url": "https://mcp.dockase.com/mcp",
+      "headers": { "Authorization": "Bearer dk_YOUR_KEY" }
+    }
+  }
+}`}
+            />
+          </div>
+
+          <Sub>What your assistant can call</Sub>
+          <FieldTable
+            fields={[
+              { name: "dockase_research", type: "$0.30/call", description: "Grounded Nigerian legal research with real authorities." },
+              { name: "dockase_search_judgments", type: "$0.02/call", description: "Semantic search over 26,000+ Nigerian judgments." },
+              { name: "dockase_verify_citations", type: "$0.01/call", description: "Spectra hallucination and overruled-precedent checks." },
+              { name: "dockase_kyb_screen", type: "$0.75/call", description: "CAC + TIN + SCUML screening with a PASS / REVIEW / FAIL decision." },
+            ]}
+          />
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            All four are read-only and idempotent. Calls draw from the same PAYG
+            wallet as the REST API — failed calls are refunded automatically.
+            Firm-scoped actions (Vault queries, matter creation, time logging)
+            and 1-click OAuth connect arrive with the next connector release.
+          </p>
         </Section>
       </div>
     </div>

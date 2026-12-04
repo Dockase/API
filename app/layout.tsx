@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s — Dockase API",
   },
   description:
-    "The legal data bank. Judgments, statutes, citation graphs, citation verification, and domain-trained legal embeddings over one REST API — with more datasets and specialized small models on the way.",
+    "The legal data bank. Judgments, statutes, citation graphs, citation verification, and domain-trained legal embeddings over one REST API — plus a hosted MCP connector (mcp.dockase.com) that plugs verified Nigerian legal intelligence into Claude, Kimi, ChatGPT, Cursor and Gemini.",
 };
 
 export default function RootLayout({
