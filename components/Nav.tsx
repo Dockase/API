@@ -7,6 +7,7 @@ import { clearToken, getToken } from "@/lib/api";
 
 const links = [
   { href: "/docs", label: "Docs" },
+  { href: "/#mcp", label: "MCP Connectors" },
   { href: "/pricing", label: "Pricing" },
   { href: "/changelog", label: "Changelog" },
   { href: "/status", label: "Status" },

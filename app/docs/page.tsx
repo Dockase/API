@@ -14,24 +14,25 @@ export const metadata: Metadata = {
 
 const sidebar: ({ id: string; label: string } | { group: string })[] = [
   { id: "getting-started", label: "Getting started" },
+  { group: "Knowledge stores" },
+  { id: "stores-create", label: "Create a store" },
+  { id: "stores-documents", label: "Documents & ingestion" },
+  { id: "stores-query", label: "Query a store" },
+  { group: "Judgments & embeddings" },
+  { id: "search-judgments", label: "Search judgments" },
+  { id: "get-judgment", label: "Get a judgment" },
+  { id: "citation-graph", label: "Citation graph" },
+  { id: "verify-citation", label: "Verify a citation" },
+  { id: "embeddings", label: "Legal embeddings" },
+  { id: "statutes", label: "List statutes" },
+  { id: "get-statute", label: "Get a statute" },
   { group: "Compliance & KYB" },
   { id: "kyb-assess", label: "KYB assessment" },
   { id: "verify-company", label: "Verify a company" },
   { id: "verify-tin", label: "Verify a TIN" },
   { id: "verify-scuml", label: "Verify SCUML" },
   { id: "company-search", label: "Company search" },
-  { group: "Knowledge stores" },
-  { id: "stores-create", label: "Create a store" },
-  { id: "stores-documents", label: "Documents & ingestion" },
-  { id: "stores-query", label: "Query a store" },
-  { group: "Legal data" },
-  { id: "search-judgments", label: "Search judgments" },
-  { id: "get-judgment", label: "Get a judgment" },
-  { id: "citation-graph", label: "Citation graph" },
-  { id: "verify-citation", label: "Verify a citation" },
-  { id: "statutes", label: "List statutes" },
-  { id: "get-statute", label: "Get a statute" },
-  { id: "embeddings", label: "Embeddings" },
+  { group: "MCP connectors" },
   { id: "mcp", label: "AI assistants (MCP)" },
 ];
 
@@ -909,11 +910,33 @@ export default function DocsPage() {
               )
             )}
           </ul>
-          <div className="mt-6 rounded-xl border border-border bg-bg-raised/60 p-4 text-sm">
-            <p className="text-muted">Base URL</p>
-            <code className="mt-1 block font-mono text-xs text-accent-hover">
-              https://api.dockase.com
-            </code>
+          <div className="mt-6 space-y-3 rounded-xl border border-border bg-bg-raised/80 p-4 text-xs">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                REST Base URL
+              </p>
+              <code className="mt-1 block font-mono text-xs text-accent-hover">
+                https://api.dockase.com
+              </code>
+            </div>
+            <div className="border-t border-border pt-3">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                Remote MCP
+              </p>
+              <code className="mt-1 block font-mono text-xs text-teal">
+                https://mcp.dockase.com/mcp
+              </code>
+            </div>
+            <div className="border-t border-border pt-3">
+              <a
+                href="https://app.dockase.com/developers"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-accent hover:text-accent-hover"
+              >
+                Manage API keys &rarr;
+              </a>
+            </div>
           </div>
         </nav>
       </aside>
@@ -922,28 +945,30 @@ export default function DocsPage() {
       <div className="min-w-0 space-y-16">
         {/* Getting started */}
         <Section id="getting-started">
-          <h1 className="text-3xl font-semibold text-heading">Getting started</h1>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            API reference &middot; v1 &amp; Remote MCP
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
+            Getting started
+          </h1>
           <p className="mt-4 leading-relaxed text-muted">
             The Dockase API is a REST API over{" "}
             <code className="font-mono text-[13px] text-accent-hover">
               https://api.dockase.com
+            </code>{" "}
+            (versioned under{" "}
+            <code className="font-mono text-[13px] text-accent-hover">/v1</code>)
+            paired with a hosted Remote MCP server at{" "}
+            <code className="font-mono text-[13px] text-teal">
+              https://mcp.dockase.com/mcp
             </code>
-            . It speaks JSON, versioned under{" "}
-            <code className="font-mono text-[13px] text-accent-hover">/v1</code>.
-            Create an account at{" "}
-            <Link href="/signup" className="text-accent hover:text-accent-hover">
-              /signup
-            </Link>{" "}
-            — your first API key is issued instantly — and you can make your
-            first call in under a minute. Keys, usage, and billing all live in
-            your{" "}
-            <Link href="/dashboard" className="text-accent hover:text-accent-hover">
-              developer dashboard
-            </Link>{" "}
-            right here on this site.
+            . Ship RAG-ready Knowledge Stores, semantic judgment search,
+            Nigerian legal embeddings, and instant KYB compliance with a single{" "}
+            <code className="font-mono text-[13px] text-heading">dk_</code> API
+            key.
           </p>
 
-          <Sub>Authentication</Sub>
+          <Sub>Authentication &amp; key management</Sub>
           <p className="mt-3 leading-relaxed text-muted">
             Every request needs an API key in the{" "}
             <code className="font-mono text-[13px] text-accent-hover">
@@ -951,17 +976,37 @@ export default function DocsPage() {
             </code>{" "}
             header. Keys are prefixed{" "}
             <code className="font-mono text-[13px] text-accent-hover">dk_</code>{" "}
-            and are created at{" "}
-            <Link href="/signup" className="text-accent hover:text-accent-hover">
-              /signup
-            </Link>{" "}
-            and revoked or regenerated from your{" "}
-            <Link href="/dashboard" className="text-accent hover:text-accent-hover">
-              dashboard
-            </Link>
-            . Keep keys server-side — never ship them in a browser or mobile
-            client.
+            and work across both REST endpoints and the Remote MCP server. Keep
+            keys server-side — never ship them in a browser or mobile client.
           </p>
+          <div className="mt-4 rounded-2xl border border-accent/25 bg-accent-soft/60 p-5 text-sm leading-relaxed text-foreground">
+            <p className="font-semibold text-heading">
+              Create, regenerate &amp; delete keys in app.dockase.com
+            </p>
+            <p className="mt-1.5 text-muted">
+              Head to your main Dockase dashboard at{" "}
+              <a
+                href="https://app.dockase.com/developers"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:text-accent-hover"
+              >
+                app.dockase.com/developers
+              </a>{" "}
+              to generate new{" "}
+              <code className="font-mono text-[13px] text-heading">dk_</code>{" "}
+              keys, rotate/regenerate existing keys, or delete compromised keys
+              immediately. Standalone API accounts can also sign up at{" "}
+              <Link href="/signup" className="text-accent hover:text-accent-hover">
+                /signup
+              </Link>{" "}
+              and fund their pay-as-you-go wallet on{" "}
+              <Link href="/dashboard" className="text-accent hover:text-accent-hover">
+                /dashboard
+              </Link>
+              .
+            </p>
+          </div>
           <div className="mt-4">
             <CodeBlock
               code={`Authorization: Bearer dk_live_...`}

@@ -14,6 +14,8 @@
   --accent-soft: #dce7ff;
   --gold: #b8892e;
   --gold-bright: #e5b75a;
+  --teal: #2e7d74;
+  --teal-soft: rgba(46, 125, 116, 0.12);
   --border: rgba(14, 42, 107, 0.12);
   --border-strong: rgba(14, 42, 107, 0.22);
   --fill-subtle: rgba(14, 42, 107, 0.04);
@@ -113,5 +115,18 @@ body::-webkit-scrollbar-thumb:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Editorial architectural framing (matches dockase.com) */
+.editorial-shell {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 1024px) {
+  .editorial-shell {
+    border-left: 1px solid rgba(14, 42, 107, 0.09);
+    border-right: 1px solid rgba(14, 42, 107, 0.09);
   }
 }

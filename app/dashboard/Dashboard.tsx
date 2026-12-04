@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import ApiKeyBanner from "@/components/ApiKeyBanner";
+import CodeBlock from "@/components/CodeBlock";
 import WalletPanel from "@/components/WalletPanel";
 import {
   type Account,
@@ -180,23 +182,46 @@ export default function Dashboard() {
       ? (account.overage_tokens / 1_000_000) * overageRate
       : null;
 
+  const mcpSnippet = `{
+  "mcpServers": {
+    "dockase-legal": {
+      "url": "https://mcp.dockase.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${account.key_prefix ?? "dk_live_"}..."
+      }
+    }
+  }
+}`;
+
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-8">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
             Developer dashboard
           </p>
-          <h1 className="mt-2 text-3xl font-semibold text-heading">
-            Your account
+          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
+            API keys, wallet &amp; MCP
           </h1>
+          <p className="mt-2 text-sm text-muted">
+            Manage your PAYG wallet and usage here, or create, regenerate, and
+            delete keys in your main Dockase workspace.
+          </p>
         </div>
-        <button
-          onClick={signOut}
-          className="rounded-xl border border-border bg-bg-raised px-5 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-border-strong"
-        >
-          Sign out
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/docs"
+            className="rounded-xl border border-border bg-bg-raised px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-border-strong"
+          >
+            API docs
+          </Link>
+          <button
+            onClick={signOut}
+            className="rounded-xl border border-border bg-bg-raised px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-border-strong"
+          >
+            Sign out
+          </button>
+        </div>
       </div>
 
       {newKey && (
@@ -215,7 +240,12 @@ export default function Dashboard() {
         {/* API key */}
         <section className="rounded-2xl border border-border bg-bg-raised p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-heading">API key</h2>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                Credentials
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-heading">API key</h2>
+            </div>
             <span
               className={`rounded-full px-3 py-1 text-xs font-semibold ${
                 account.is_active
@@ -232,17 +262,78 @@ export default function Dashboard() {
             </code>
             <CopyPrefix prefix={account.key_prefix ?? ""} />
           </div>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             Only the prefix is stored here. The full key was shown once at
-            creation — keep it server-side.
+            creation — keep it server-side. Need multiple keys or want to create,
+            regenerate, or permanently delete a key? Manage your full key
+            lifecycle anytime in{" "}
+            <a
+              href="https://app.dockase.com/developers"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:text-accent-hover"
+            >
+              app.dockase.com/developers
+            </a>
+            .
           </p>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a
+              href="https://app.dockase.com/developers"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+            >
+              Manage keys in app.dockase.com
+              <span aria-hidden="true">&rarr;</span>
+            </a>
             <button
               onClick={() => setConfirmRegen(true)}
               className="rounded-xl border border-border bg-bg-raised px-5 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-border-strong"
             >
               Regenerate key
             </button>
+          </div>
+        </section>
+
+        {/* Hosted Remote MCP */}
+        <section className="rounded-2xl border border-border bg-bg-raised p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-teal">
+                Hosted Remote MCP · Streamable HTTP
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-heading">
+                Connect your AI assistants
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                Point Claude Code, Cursor, Windsurf, or Kimi at{" "}
+                <code className="font-mono text-[13px] text-accent-hover">
+                  https://mcp.dockase.com/mcp
+                </code>{" "}
+                with your{" "}
+                <code className="font-mono text-[13px] text-heading">dk_</code>{" "}
+                key. Exposes 4 read-only, safety-annotated tools (
+                <code className="font-mono text-xs text-heading">dockase_research</code>,{" "}
+                <code className="font-mono text-xs text-heading">dockase_search_judgments</code>,{" "}
+                <code className="font-mono text-xs text-heading">dockase_verify_citations</code>,{" "}
+                <code className="font-mono text-xs text-heading">dockase_kyb_screen</code>)
+                billed directly to your PAYG wallet.
+              </p>
+            </div>
+            <Link
+              href="/docs#mcp"
+              className="shrink-0 rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-heading transition-colors hover:border-border-strong"
+            >
+              MCP docs &rarr;
+            </Link>
+          </div>
+          <div className="mt-5">
+            <CodeBlock
+              code={mcpSnippet}
+              lang="json"
+              title="MCP client configuration"
+            />
           </div>
         </section>
 
