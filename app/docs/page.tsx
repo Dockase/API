@@ -1055,11 +1055,10 @@ export default function DocsPage() {
             />
           </div>
           <p className="mt-4 leading-relaxed text-muted">
-            Need more calls without a subscription?{" "}
-            <span className="text-heading">Prepaid packs</span> are one-off
-            pay-as-you-go top-ups that never expire and are consumed only after
-            your monthly quota runs out — on any plan, including Free. Buy them
-            from your{" "}
+            Every call is charged to your{" "}
+            <span className="text-heading">pay-as-you-go wallet</span> at the
+            listed per-endpoint price — no subscription, and top-ups never
+            expire. Fund your wallet from your{" "}
             <Link href="/dashboard" className="text-accent hover:text-accent-hover">
               dashboard
             </Link>
@@ -1145,7 +1144,7 @@ export default function DocsPage() {
             provider outage can never masquerade as &ldquo;company does not
             exist&rdquo;. Requires the{" "}
             <code className="font-mono text-[13px]">verify</code> scope
-            (default keys include it). Consumes one call from your plan
+            (default keys include it). One wallet charge per call ($0.75),
             regardless of how many registry lanes run.
           </TierNote>
         </Section>
@@ -1450,8 +1449,8 @@ export default function DocsPage() {
             Ingestion is asynchronous: upload returns 202 immediately and the
             pipeline catches up in the background (a stalled document is
             re-queued automatically by the ingestion watchdog). Documents count
-            against your storage footprint; query calls count against your
-            plan&apos;s call allowance like any other endpoint.
+            against your storage footprint; query calls are charged to your
+            wallet at $0.05/call like any other store endpoint.
           </TierNote>
         </Section>
 
@@ -1803,7 +1802,7 @@ export default function DocsPage() {
             path="/v1/embeddings"
             title="Embeddings"
             scope="Global"
-            planGate="Pro & Enterprise only"
+            planGate="Any funded wallet — $0.01/call"
           />
           <p className="mt-4 leading-relaxed text-muted">
             <code className="font-mono text-[13px] text-accent-hover">
@@ -1851,18 +1850,18 @@ export default function DocsPage() {
             <CodeBlock code={embeddingsResponse} lang="json" title="200 OK" />
           </div>
           <TierNote>
-            PRO and ENTERPRISE only. FREE keys get{" "}
+            Charged to your PAYG wallet at $0.01/call — any funded wallet can
+            use embeddings. An empty wallet gets{" "}
             <code className="font-mono text-[13px]">402 payment_required</code>{" "}
-            — the error body points you to{" "}
+            — top up at{" "}
             <Link
               href="/dashboard"
               className="text-accent hover:text-accent-hover"
             >
               /dashboard
-            </Link>{" "}
-            to upgrade. Embeddings are token-metered: included usage comes from
-            your plan&apos;s monthly call allowance; overage is billed per
-            million tokens — $0.25/1M on PRO, $0.20/1M on ENTERPRISE.
+            </Link>
+            . Token usage is metered for transparency; the flat per-call price
+            covers it.
           </TierNote>
         </Section>
       </div>

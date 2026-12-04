@@ -43,6 +43,7 @@ export interface Account {
   last_reset_date: string;
   prepaid_calls: number;
   prepaid_packs: Record<string, PrepaidPackInfo>;
+  balance_usd: string;
 }
 
 export interface RegenerateResponse {
@@ -182,5 +183,34 @@ export function buyPrepaidPack(pack: PrepaidPack) {
   return request<PrepaidPurchaseResponse>("/v1/account/prepaid", {
     method: "POST",
     body: { pack },
+  });
+}
+
+// ── PAYG wallet ──────────────────────────────────────────────────────────
+
+export interface WalletTransaction {
+  kind: "TOPUP" | "CHARGE" | "TRIAL_GRANT" | "MIGRATION" | "ADJUST";
+  amount_usd: string;
+  balance_after: string;
+  path: string;
+  description: string;
+  created_at: string;
+}
+
+export interface Wallet {
+  balance_usd: string;
+  default_price_usd: string;
+  prices: { prefix: string; price_usd: string }[];
+  transactions: WalletTransaction[];
+}
+
+export function getWallet() {
+  return request<Wallet>("/v1/account/wallet");
+}
+
+export function topUpWallet(amount_usd: number) {
+  return request<UpgradeResponse>("/v1/account/wallet/topup", {
+    method: "POST",
+    body: { amount_usd },
   });
 }

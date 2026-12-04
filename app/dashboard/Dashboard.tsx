@@ -3,28 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import ApiKeyBanner from "@/components/ApiKeyBanner";
+import WalletPanel from "@/components/WalletPanel";
 import {
   type Account,
   ApiError,
-  buyPrepaidPack,
   clearToken,
   getAccount,
   getToken,
-  type PrepaidPack,
   regenerateKey,
   toggleOverage,
-  upgradePlan,
 } from "@/lib/api";
 
-const PLAN_ORDER = ["FREE", "PRO", "ENTERPRISE"];
 const PLAN_PRICES: Record<string, number> = { FREE: 0, PRO: 29, ENTERPRISE: 99 };
-// Fallback pack catalog; the account payload carries the authoritative
-// prepaid_packs catalog, so this is only used when the field is absent.
-const PREPAID_PACKS: Record<PrepaidPack, { usd: number; calls: number }> = {
-  STARTER: { usd: 10, calls: 2000 },
-  GROWTH: { usd: 25, calls: 6000 },
-  SCALE: { usd: 50, calls: 15000 },
-};
 // Overage rates per 1M tokens, from /pricing. The account payload has no cost
 // field, so the est. USD figure is computed client-side from overage_tokens.
 const OVERAGE_RATE_PER_1M: Record<string, number | null> = {
@@ -95,8 +85,6 @@ export default function Dashboard() {
   const [newKey, setNewKey] = useState<string | null>(null);
 
   const [toggleBusy, setToggleBusy] = useState(false);
-  const [upgradeBusy, setUpgradeBusy] = useState<string | null>(null);
-  const [prepaidBusy, setPrepaidBusy] = useState<PrepaidPack | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -150,40 +138,6 @@ export default function Dashboard() {
     }
   }
 
-  async function onUpgrade(plan: "PRO" | "ENTERPRISE") {
-    setUpgradeBusy(plan);
-    setActionError(null);
-    try {
-      const res = await upgradePlan(plan);
-      if (res.authorization_url) {
-        window.location.href = res.authorization_url;
-      } else {
-        setActionError("No checkout URL returned — please try again.");
-      }
-    } catch (err) {
-      setActionError(err instanceof ApiError ? err.message : "Upgrade failed.");
-    } finally {
-      setUpgradeBusy(null);
-    }
-  }
-
-  async function onBuyPrepaid(pack: PrepaidPack) {
-    setPrepaidBusy(pack);
-    setActionError(null);
-    try {
-      const res = await buyPrepaidPack(pack);
-      if (res.authorization_url) {
-        window.location.href = res.authorization_url;
-      } else {
-        setActionError("No checkout URL returned — please try again.");
-      }
-    } catch (err) {
-      setActionError(err instanceof ApiError ? err.message : "Purchase failed.");
-    } finally {
-      setPrepaidBusy(null);
-    }
-  }
-
   function signOut() {
     clearToken();
     window.location.href = "/";
@@ -219,20 +173,12 @@ export default function Dashboard() {
   }
 
   const plan = (account.plan_type ?? "FREE").toUpperCase();
-  const planIdx = PLAN_ORDER.indexOf(plan);
   const planPrice = account.plan_price_usd ?? PLAN_PRICES[plan] ?? null;
   const overageRate = OVERAGE_RATE_PER_1M[plan] ?? null;
   const overageCost =
     overageRate !== null && typeof account.overage_tokens === "number"
       ? (account.overage_tokens / 1_000_000) * overageRate
       : null;
-  const upgrades = (["PRO", "ENTERPRISE"] as const).filter(
-    (p) => PLAN_ORDER.indexOf(p) > planIdx,
-  );
-  const prepaidPacks =
-    account.prepaid_packs && Object.keys(account.prepaid_packs).length > 0
-      ? account.prepaid_packs
-      : PREPAID_PACKS;
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
@@ -361,52 +307,14 @@ export default function Dashboard() {
               </button>
             </div>
             <p className="mt-2 text-xs text-muted">
-              {account.overage_enabled
-                ? "Overage is on — usage beyond your allowance keeps working and bills as overage."
-                : "Overage is off — requests stop at your plan limit."}
+              Legacy token-overage setting — all calls are now charged to your
+              pay-as-you-go wallet at the listed per-endpoint prices.
             </p>
           </div>
         </section>
 
-        {/* Prepaid packs */}
-        <section className="rounded-2xl border border-border bg-bg-raised p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-heading">Prepaid packs</h2>
-            <span className="rounded-full border border-gold/40 bg-gold-soft px-3 py-1 text-xs font-semibold text-gold">
-              Never expire
-            </span>
-          </div>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-4xl font-semibold text-heading">
-              {fmt(account.prepaid_calls ?? 0)}
-            </span>
-            <span className="text-sm text-muted">prepaid calls remaining</span>
-          </div>
-          <p className="mt-2 text-sm text-muted">
-            Pay-as-you-go top-ups on any plan, including Free. Packs are
-            consumed only after your monthly quota runs out and never expire.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {(Object.keys(PREPAID_PACKS) as PrepaidPack[]).map((name) => {
-              const pack = prepaidPacks[name] ?? PREPAID_PACKS[name];
-              return (
-                <button
-                  key={name}
-                  onClick={() => onBuyPrepaid(name)}
-                  disabled={prepaidBusy !== null}
-                  className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:opacity-60"
-                >
-                  {prepaidBusy === name
-                    ? "Redirecting…"
-                    : `${name.charAt(0)}${name.slice(1).toLowerCase()} — ${fmt(pack.calls)} calls · $${pack.usd}`}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-xs text-muted">
-            You&rsquo;ll be sent to Paystack checkout to complete payment.
-          </p>
-        </section>
+        {/* PAYG wallet */}
+        <WalletPanel />
 
         {/* Plan */}
         <section className="rounded-2xl border border-border bg-bg-raised p-8">
@@ -424,35 +332,16 @@ export default function Dashboard() {
               {fmt(account.rate_limit_per_minute)} req/min
             </span>
           </div>
-          {upgrades.length > 0 ? (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {upgrades.map((p) => (
-                <button
-                  key={p}
-                  onClick={() => onUpgrade(p)}
-                  disabled={upgradeBusy !== null}
-                  className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover disabled:opacity-60"
-                >
-                  {upgradeBusy === p
-                    ? "Redirecting…"
-                    : `Upgrade to ${p.charAt(0)}${p.slice(1).toLowerCase()} — $${PLAN_PRICES[p]}/mo`}
-                </button>
-              ))}
-              <p className="w-full text-xs text-muted">
-                You&rsquo;ll be sent to Paystack checkout to complete payment.
-              </p>
-            </div>
-          ) : (
-            <p className="mt-4 text-sm text-muted">
-              You&rsquo;re on the highest plan. Questions?{" "}
-              <a
-                href="mailto:support@dockase.com"
-                className="text-accent hover:text-accent-hover"
-              >
-                support@dockase.com
-              </a>
-            </p>
-          )}
+          <p className="mt-4 text-sm text-muted">
+            Billing is pay-as-you-go — your wallet above is all you need.
+            Legacy plan tiers now only set your rate limit. Questions?{" "}
+            <a
+              href="mailto:support@dockase.com"
+              className="text-accent hover:text-accent-hover"
+            >
+              support@dockase.com
+            </a>
+          </p>
         </section>
       </div>
 

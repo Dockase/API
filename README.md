@@ -32,10 +32,10 @@ npm run dev
 | ----------- | ------------------------------------------------ |
 | `/`         | Hero, endpoint cards, quickstart                 |
 | `/docs`     | Full API reference (curl / Python / JavaScript)  |
-| `/pricing`  | Free / Pro / Enterprise plans                    |
+| `/pricing`  | PAYG per-endpoint prices, $5 trial credit        |
 | `/signup`   | Create account — first API key issued instantly  |
 | `/login`    | Developer login                                  |
-| `/dashboard`| API key, usage bars, overage toggle, upgrades    |
+| `/dashboard`| API key, usage bars, PAYG wallet & top-ups       |
 | `/changelog`| Platform updates                                 |
 | `/status`   | Operational status + support contact             |
 | `/terms`    | API usage terms summary                          |

@@ -4,74 +4,19 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Dockase API pricing — Free, Pro, and Enterprise plans. Billed in USD via Paystack.",
+    "Dockase API pricing — pure pay-as-you-go. A prepaid USD wallet, per-endpoint prices, no subscription. Charged in NGN via Paystack.",
 };
 
-const plans = [
-  {
-    name: "Free",
-    price: "$0",
-    period: "forever",
-    tagline: "Prove the concept.",
-    highlighted: false,
-    features: [
-      "200 API calls / month",
-      "30 requests / minute",
-      "Judgment search with snippets (~300 chars)",
-      "Citation graph & citation verification",
-      "KYB: CAC, TIN & SCUML checks + assessments",
-      "Statutes in clean markdown",
-      "Community support",
-    ],
-    cta: "Start for free",
-    href: "/signup",
-  },
-  {
-    name: "Pro",
-    price: "$29",
-    period: "per month",
-    tagline: "Ship the product.",
-    highlighted: true,
-    features: [
-      "20,000 API calls / month",
-      "120 requests / minute",
-      "Full judgment text (no snippets)",
-      "Citation graph & citation verification",
-      "KYB: CAC, TIN & SCUML checks + assessments",
-      "Statutes in clean markdown",
-      "amicus-embed-ng-v1 embeddings",
-      "Embeddings overage: $0.25 / 1M tokens",
-      "Email support",
-    ],
-    cta: "Upgrade to Pro",
-    href: "/dashboard",
-  },
-  {
-    name: "Enterprise",
-    price: "$99",
-    period: "per month",
-    tagline: "Run the firm on it.",
-    highlighted: false,
-    features: [
-      "100,000 API calls / month",
-      "600 requests / minute",
-      "Full judgment text (no snippets)",
-      "Citation graph & citation verification",
-      "KYB: CAC, TIN & SCUML checks + assessments",
-      "Statutes in clean markdown",
-      "amicus-embed-ng-v1 embeddings",
-      "Embeddings overage: $0.20 / 1M tokens",
-      "Priority support",
-    ],
-    cta: "Go Enterprise",
-    href: "/dashboard",
-  },
-];
-
-const prepaidPacks = [
-  { name: "STARTER", calls: "2,000", usd: 10 },
-  { name: "GROWTH", calls: "6,000", usd: 25 },
-  { name: "SCALE", calls: "15,000", usd: 50 },
+const prices = [
+  { path: "/v1/query", price: "$0.30", note: "Full legal research with grounded authorities" },
+  { path: "/v1/kyb/*", price: "$0.75", note: "Merchant KYB assessments (registry-backed)" },
+  { path: "/v1/contracts/*", price: "$0.25", note: "Senior-counsel contract analysis" },
+  { path: "/v1/verify/*", price: "$0.10", note: "CAC, TIN & SCUML verification checks" },
+  { path: "/v1/stores/*", price: "$0.05", note: "Document stores: upload, indexing, queries" },
+  { path: "/v1/judgments/*", price: "$0.02", note: "26,000+ Nigerian judgments, full text & citation graph" },
+  { path: "/v1/embeddings", price: "$0.01", note: "amicus-embed-ng-v1 legal embeddings" },
+  { path: "/v1/statutes/*", price: "$0.01", note: "Statutes in clean markdown" },
+  { path: "/v1/citations/*", price: "$0.01", note: "Spectra citation verification" },
 ];
 
 export default function PricingPage() {
@@ -82,115 +27,79 @@ export default function PricingPage() {
           Pricing
         </p>
         <h1 className="mt-3 max-w-xl text-3xl font-semibold text-heading sm:text-4xl">
-          Pricing that scales with your docket
+          Pay only for what you use
         </h1>
         <p className="mt-4 max-w-xl text-muted">
-          Every plan includes the case-law corpus, citation graph, citation
-          verification, statutes, and the KYB verification surface (CAC, TIN,
-          SCUML, company search, and merchant assessments). Embeddings are
-          available on Pro and Enterprise. Higher tiers raise the volume, the
-          rate limit, and unlock full judgment text. Billed in USD via Paystack.
+          No subscriptions, no monthly quotas, no expiry. Every API call has a
+          listed price and draws from your prepaid wallet. Every account starts
+          with a <span className="font-semibold text-heading">$5 trial credit</span>{" "}
+          — no card required to try it.
         </p>
-      </div>
-
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {plans.map((p) => (
-          <div
-            key={p.name}
-            className={`relative flex flex-col rounded-2xl border p-8 ${
-              p.highlighted
-                ? "border-accent/50 bg-bg-raised shadow-[0_8px_40px_rgba(35,104,234,0.12)]"
-                : "border-border bg-bg-raised/60"
-            }`}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/signup"
+            className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
           >
-            {p.highlighted && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border border-gold/40 bg-gold-soft px-3 py-1 text-xs font-semibold text-gold">
-                Most popular
-              </span>
-            )}
-            <h2 className="text-lg font-semibold text-heading">{p.name}</h2>
-            <p className="mt-1 text-sm text-muted">{p.tagline}</p>
-            <div className="mt-5 flex items-baseline gap-2">
-              <span className="text-4xl font-semibold text-heading">
-                {p.price}
-              </span>
-              <span className="text-sm text-muted">{p.period}</span>
-            </div>
-            <ul className="mt-6 flex-1 space-y-3 text-sm">
-              {p.features.map((f) => (
-                <li key={f} className="flex gap-2.5 text-muted">
-                  <span className="mt-0.5 text-accent">&#10003;</span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href={p.href}
-              className={`mt-8 rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors ${
-                p.highlighted
-                  ? "bg-accent text-accent-ink hover:bg-accent-hover"
-                  : "border border-border text-heading hover:border-border-strong"
-              }`}
-            >
-              {p.cta}
-            </Link>
-          </div>
-        ))}
-
-        {/* Pay as you go — prepaid packs, no subscription */}
-        <div className="relative flex flex-col rounded-2xl border border-gold/40 bg-bg-raised/60 p-8">
-          <h2 className="text-lg font-semibold text-heading">Pay as you go</h2>
-          <p className="mt-1 text-sm text-muted">
-            Prepaid call packs. Never expire. No subscription.
-          </p>
-          <ul className="mt-6 flex-1 space-y-3 text-sm">
-            {prepaidPacks.map((pack) => (
-              <li key={pack.name} className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center rounded-md border border-border px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-heading">
-                  {pack.name}
-                </span>
-                <span className="text-muted">
-                  {pack.calls} calls &middot;{" "}
-                  <span className="font-semibold text-heading">${pack.usd}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-xs leading-relaxed text-muted">
-            Works on any plan, including Free. Packs are consumed only after
-            your monthly quota runs out.
-          </p>
+            Start with $5 free
+          </Link>
           <Link
             href="/dashboard"
-            className="mt-8 rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold text-heading transition-colors hover:border-border-strong"
+            className="rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-border-strong"
           >
-            Buy in dashboard
+            Top up in the dashboard
           </Link>
         </div>
       </div>
 
+      <div className="mt-14 overflow-hidden rounded-2xl border border-border bg-bg-raised/60">
+        <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-border bg-fill-subtle px-6 py-3 font-mono text-xs uppercase tracking-widest text-muted sm:grid-cols-[1fr_2fr_auto]">
+          <span>Endpoint</span>
+          <span className="hidden sm:inline">What you get</span>
+          <span className="text-right">Per call</span>
+        </div>
+        {prices.map((p) => (
+          <div
+            key={p.path}
+            className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-border px-6 py-4 last:border-b-0 sm:grid-cols-[1fr_2fr_auto]"
+          >
+            <code className="text-sm text-heading">{p.path}</code>
+            <span className="hidden text-sm text-muted sm:inline">{p.note}</span>
+            <span className="text-right text-sm font-semibold text-heading tabular-nums">
+              {p.price}
+            </span>
+          </div>
+        ))}
+        <div className="border-t border-border bg-fill-subtle px-6 py-3 text-xs text-muted">
+          Any other API path: $0.02/call. Account, login, and key-management calls are always free.
+        </div>
+      </div>
+
       <div className="mt-16 max-w-3xl space-y-6 rounded-2xl border border-border bg-bg-raised/60 p-8 text-sm leading-relaxed text-muted">
-        <h2 className="text-lg font-semibold text-heading">Notes on billing</h2>
+        <h2 className="text-lg font-semibold text-heading">How billing works</h2>
         <p>
-          Plans are billed monthly in USD through Paystack. Your call allowance
-          resets on the first of each month; unused calls do not roll over.
-          Prepaid packs are the exception — pay-as-you-go top-ups that never
-          expire and are consumed only after your monthly quota runs out.
+          Your wallet is denominated in USD so prices never drift with exchange
+          rates. Top up any amount from $5 to $1,000 — checkout charges the NGN
+          equivalent through Paystack at the current rate. Top-ups and call
+          charges are itemised in your dashboard ledger, so every kobo is
+          accounted for.
         </p>
         <p>
-          Embeddings are token-metered and available on Pro and Enterprise
-          only. Embedding usage draws on your monthly allowance first, then
-          bills as overage —{" "}
-          <span className="text-heading">$0.25 per 1M tokens on Pro</span>,{" "}
-          <span className="text-heading">$0.20 per 1M tokens on Enterprise</span>.
+          Calls stop when your balance can&apos;t cover the endpoint price —
+          there is no surprise overage and no card-on-file billing. Top up and
+          you&apos;re running again in seconds.
         </p>
         <p>
-          API keys, usage metrics, plans, and invoices all live in your{" "}
+          Legacy plan tiers (Free / Pro / Enterprise) no longer bill monthly;
+          existing paid subscriptions were converted to wallet credit at two
+          months&apos; value. Rate limits still apply per key to keep the
+          service fair for everyone.
+        </p>
+        <p>
+          Keys, usage metrics, wallet, and top-ups all live in your{" "}
           <Link href="/dashboard" className="text-accent hover:text-accent-hover">
             developer dashboard
-          </Link>{" "}
-          — right here on this site. Upgrades run through Paystack checkout
-          from the dashboard.
+          </Link>
+          .
         </p>
       </div>
     </div>
