@@ -5,6 +5,7 @@ import CodeTabs from "@/components/CodeTabs";
 import FieldTable, { type Field } from "@/components/FieldTable";
 import MethodBadge from "@/components/MethodBadge";
 import ScopeBadge from "@/components/ScopeBadge";
+import McpGuides from "@/components/McpGuides";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -1929,7 +1930,7 @@ export default function DocsPage() {
           <div className="mt-6 rounded-2xl border border-border bg-fill-subtle p-5 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="font-medium text-heading">Server endpoint</span>
-              <code className="font-mono text-[13px] text-accent-hover">
+              <code className="font-mono text-[13px] text-accent-hover break-all">
                 https://mcp.dockase.com/mcp
               </code>
             </div>
@@ -1979,6 +1980,14 @@ export default function DocsPage() {
             Firm-scoped actions (Vault queries, matter creation, time logging)
             and 1-click OAuth connect arrive with the next connector release.
           </p>
+
+          <Sub>Connect your assistant — step by step</Sub>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Pick your assistant below. Every flow ends at the same place: a
+            Dockase consent screen (or your key for editor/CLI clients) and
+            verified Nigerian legal tools in your chat.
+          </p>
+          <McpGuides />
         </Section>
       </div>
     </div>
