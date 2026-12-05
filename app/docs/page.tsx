@@ -1967,12 +1967,14 @@ export default function DocsPage() {
             fields={[
               { name: "dockase_research", type: "$0.30/call", description: "Grounded Nigerian legal research with real authorities." },
               { name: "dockase_search_judgments", type: "$0.02/call", description: "Semantic search over 26,000+ Nigerian judgments." },
-              { name: "dockase_verify_citations", type: "$0.01/call", description: "Spectra hallucination and overruled-precedent checks." },
+              { name: "dockase_verify_citations", type: "$0.01/call", description: "Spectra verdicts: VERIFIED with the matched judgment, NOT_FOUND (coverage gap) — never silent." },
               { name: "dockase_kyb_screen", type: "$0.75/call", description: "CAC + TIN + SCUML screening with a PASS / REVIEW / FAIL decision." },
+              { name: "dockase_search_statutes", type: "$0.01/call", description: "Section-level statute retrieval with the governing text." },
+              { name: "dockase_compliance_research", type: "$0.30/call", description: "Current regulatory/compliance answers with live-web official source URLs." },
             ]}
           />
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            All four are read-only and idempotent. Calls draw from the same PAYG
+            All six are read-only and idempotent. Calls draw from the same PAYG
             wallet as the REST API — failed calls are refunded automatically.
             Firm-scoped actions (Vault queries, matter creation, time logging)
             and 1-click OAuth connect arrive with the next connector release.
