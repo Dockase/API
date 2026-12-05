@@ -38,11 +38,11 @@ const GUIDES: Guide[] = [
   {
     id: "chatgpt",
     name: "ChatGPT",
-    badge: "Developer mode",
+    badge: "Plugins · verified",
     steps: [
-      { title: "Enable Developer mode", body: "In ChatGPT, open Settings → Connectors → Advanced and switch on Developer mode." },
-      { title: "Add the server", body: `Add a custom MCP server: name it "Dockase Legal", enter ${SERVER_URL}, and choose OAuth as the authentication.` },
-      { title: "Approve and chat", body: "Sign in on the Dockase consent screen, then start a chat with Dockase Legal enabled." },
+      { title: "Open Plugins", body: "In ChatGPT, click Plugins in the left sidebar, then the Add button (top right) → Add custom MCP server." },
+      { title: "Fill in the server", body: `Name it "Dockase Legal", keep Connection on Server URL and enter ${SERVER_URL}. Set Authentication to OAuth — leave Advanced OAuth settings on the auto-discovered defaults.` },
+      { title: "Approve and chat", body: "Sign in on the Dockase consent screen. Then start a chat and enable Dockase Legal from the + / plugin selector in the composer." },
     ],
     tryThis: "Using Dockase Legal, research the current CBN licensing steps for a payment service provider and list the official sources.",
   },
