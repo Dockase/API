@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const prices = [
-  { path: "/v1/query", price: "$0.30", note: "Full legal research with grounded authorities" },
+  { path: "/v1/query", price: "$0.20", note: "Full legal research with grounded authorities" },
   { path: "/v1/kyb/*", price: "$0.75", note: "Merchant KYB assessments (registry-backed)" },
   { path: "/v1/contracts/*", price: "$0.25", note: "Senior-counsel contract analysis" },
   { path: "/v1/verify/*", price: "$0.10", note: "CAC, TIN & SCUML verification checks" },

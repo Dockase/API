@@ -1966,12 +1966,12 @@ export default function DocsPage() {
           <Sub>What your assistant can call</Sub>
           <FieldTable
             fields={[
-              { name: "dockase_research", type: "$0.30/call", description: "Grounded Nigerian legal research with real authorities." },
+              { name: "dockase_research", type: "$0.20/call", description: "Grounded Nigerian legal research with real authorities." },
               { name: "dockase_search_judgments", type: "$0.02/call", description: "Semantic search over 26,000+ Nigerian judgments." },
               { name: "dockase_verify_citations", type: "$0.01/call", description: "Spectra verdicts: VERIFIED with the matched judgment, NOT_FOUND (coverage gap) — never silent." },
               { name: "dockase_kyb_screen", type: "$0.75/call", description: "CAC + TIN + SCUML screening with a PASS / REVIEW / FAIL decision." },
               { name: "dockase_search_statutes", type: "$0.01/call", description: "Section-level statute retrieval with the governing text." },
-              { name: "dockase_compliance_research", type: "$0.30/call", description: "Current regulatory/compliance answers with live-web official source URLs." },
+              { name: "dockase_compliance_research", type: "$0.20/call", description: "Current regulatory/compliance answers with live-web official source URLs." },
             ]}
           />
           <p className="mt-4 text-sm leading-relaxed text-muted">
